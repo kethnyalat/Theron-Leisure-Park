@@ -1,0 +1,618 @@
+/* ===== Theron Leisure Park – shared styles ===== */
+:root {
+  --forest: #1f3d2b;
+  --forest-dark: #14291d;
+  --sand: #f3ead6;
+  --sun: #e8a33d;
+  --ink: #23302a;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ===== Header & tabs ===== */
+header {
+  background: var(--forest);
+  color: var(--white);
+  text-align: center;
+  padding: 18px 16px 0;
+  position: relative;
+  z-index: 2;
+}
+
+header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+nav a {
+  display: block;
+  padding: 12px 26px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 4px solid transparent;
+}
+
+nav a:hover,
+nav a:focus-visible { background: var(--forest-dark); outline: none; }
+
+nav a.active { border-bottom-color: var(--sun); }
+
+main { flex: 1; }
+
+/* ===== Footer ===== */
+footer {
+  background: var(--forest-dark);
+  color: var(--white);
+  text-align: center;
+  padding: 20px 16px;
+  font-size: 0.9rem;
+}
+
+footer .social {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 10px;
+}
+
+footer a { color: var(--sun); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ===== Home page ===== */
+.home-body main {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+  padding: 40px 20px;
+  min-height: 70vh;
+  /* shows while the video loads, or if it cannot play */
+  background: url("images/our_rooms.jpg") center / cover no-repeat;
+}
+
+.bg-video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+.hero { position: relative; z-index: 2; }
+
+.hero h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  margin-bottom: 14px;
+}
+
+.hero p {
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-style: italic;
+}
+
+/* ===== Restaurant page ===== */
+.restaurant-body main {
+  background: var(--sand);
+  padding: 40px 20px;
+}
+
+.restaurant-body h2 {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.2rem;
+  color: var(--forest);
+  margin-bottom: 28px;
+}
+
+.menu {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;               /* horizontal layout */
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.menu-column {
+  flex: 1;
+  background: var(--white);
+  border-top: 6px solid var(--sun);
+  border-radius: 10px;
+  padding: 22px;
+  overflow: hidden;           /* keeps the zoomed photo inside the card */
+  box-shadow: 0 8px 22px rgba(0,0,0,.12);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.menu-column:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,.2);
+}
+
+.menu-photo {
+  display: block;
+  width: calc(100% + 44px);
+  margin: -22px -22px 18px;   /* stretch to the card edges */
+  height: 190px;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.menu-column h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--forest);
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.menu-column:hover .menu-photo { transform: scale(1.05); }
+
+.menu-column ul { list-style: none; }
+
+.menu-column li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e6e0d0;
+}
+
+.menu-column li:last-child { border-bottom: none; }
+
+.menu-column .price {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+/* ===== Activities page ===== */
+.activities-body main {
+  background: var(--sand);
+  padding: 40px 20px;
+}
+
+.activities-body h2 {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.2rem;
+  color: var(--forest);
+  margin-bottom: 28px;
+}
+
+.activities {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.activity-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-top: 6px solid var(--sun);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0,0,0,.12);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.activity-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,.2);
+}
+
+.activity-media {
+  height: 240px;
+  background: var(--forest);   /* shows if a picture is missing */
+  overflow: hidden;
+}
+
+.activity-media video,
+.activity-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* moving background / picture fills the box */
+}
+
+.activity-info {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.activity-info h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--forest);
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.activity-info p { line-height: 1.5; }
+
+.activity-price {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.activity-price span {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* ===== Contacts page ===== */
+.contacts-body main { background: var(--sand); }
+
+.contact-banner {
+  text-align: center;
+  color: var(--white);
+  padding: 70px 20px;
+  background: linear-gradient(rgba(20,41,29,.65), rgba(20,41,29,.65)),
+              url("images/our_rooms.jpg") center / cover no-repeat;
+}
+
+.contact-banner h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  margin-bottom: 12px;
+}
+
+.contact-banner p {
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.contact-wrap {
+  max-width: 1100px;
+  margin: -40px auto 50px;     /* lifts the cards over the banner */
+  padding: 0 20px;
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+  position: relative;
+}
+
+.contact-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--white);
+  border-left: 6px solid var(--sun);
+  border-radius: 10px;
+  padding: 20px 22px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.12);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0,0,0,.2);
+}
+
+.info-icon {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  background: var(--forest);
+  border-radius: 50%;
+}
+
+.info-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--forest);
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.info-card p { line-height: 1.5; }
+
+.contact-form {
+  flex: 1.2;
+  background: var(--white);
+  border-top: 6px solid var(--sun);
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.12);
+}
+
+.contact-form h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--forest);
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+}
+
+.contact-form label {
+  display: block;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  border: 1px solid #d8d2c0;
+  border-radius: 8px;
+  background: #fdfbf6;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--sun);
+  box-shadow: 0 0 0 3px rgba(232,163,61,.3);
+}
+
+.contact-form textarea { resize: vertical; }
+
+.contact-form button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--forest);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .25s ease;
+}
+
+.contact-form button:hover { background: var(--sun); color: var(--forest-dark); }
+
+/* ===== Accommodation page ===== */
+.rooms-body main { background: var(--sand); }
+
+.rooms-banner {
+  text-align: center;
+  color: var(--white);
+  padding: 80px 20px;
+  background: linear-gradient(rgba(20,41,29,.6), rgba(20,41,29,.6)),
+              url("images/our_rooms.jpg") center / cover no-repeat;
+}
+
+.rooms-banner h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  margin-bottom: 12px;
+}
+
+.rooms-banner p { font-size: 1.2rem; font-style: italic; }
+
+.amenities {
+  background: var(--forest-dark);
+  color: var(--white);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  padding: 16px 20px;
+  font-weight: 600;
+}
+
+.amenities span { margin-right: 6px; }
+
+.rooms-section,
+.gallery-section { padding: 44px 20px 10px; }
+
+.section-title {
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.2rem;
+  color: var(--forest);
+  margin-bottom: 28px;
+}
+
+.room-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  background: var(--sun);
+  color: var(--forest-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.gallery {
+  max-width: 1100px;
+  margin: 0 auto 40px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.gallery figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.12);
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.gallery figure:hover img { transform: scale(1.08); }
+
+.gallery figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 18px 12px 10px;
+  color: var(--white);
+  font-weight: 600;
+  background: linear-gradient(transparent, rgba(0,0,0,.65));
+}
+
+.rooms {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.room-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-top: 6px solid var(--sun);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0,0,0,.12);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.room-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,.2);
+}
+
+.room-photo {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.room-card:hover .room-photo { transform: scale(1.05); }
+
+.room-card { position: relative; }
+.room-info {
+  position: relative;
+  background: var(--white);
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.room-info h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--forest);
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.room-info p { line-height: 1.5; }
+
+.room-features {
+  list-style: none;
+  margin: 12px 0;
+}
+
+.room-features li {
+  padding: 6px 0 6px 24px;
+  position: relative;
+  border-bottom: 1px solid #e6e0d0;
+}
+
+.room-features li:last-child { border-bottom: none; }
+
+.room-features li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  color: var(--sun);
+  font-weight: 700;
+}
+
+.room-price {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.room-price span {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.room-btn {
+  display: block;
+  margin-top: 14px;
+  padding: 12px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--forest);
+  border-radius: 8px;
+  transition: background .25s ease, color .25s ease;
+}
+
+.room-btn:hover { background: var(--sun); color: var(--forest-dark); }
+
+/* ===== Small screens ===== */
+@media (max-width: 800px) {
+  .menu, .activities, .contact-wrap, .rooms { flex-direction: column; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  nav a { padding: 10px 16px; }
+}
